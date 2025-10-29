@@ -1,0 +1,44 @@
+#{extends 'main.html' /}
+#{set title:'Cadastro de Medicos' /}
+
+<h1>Cadastro de Medicos</h1>
+
+#{ifErrors}
+	<div class="alert alert-warning alert-dismissible fade show" role="alert">
+	  <ul>
+		#{errors}
+			<li>${error.key} - ${error}</li>
+		#{/errors}
+	  </ul>
+	  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+	</div>
+#{/ifErrors}
+
+<form action="@{Medicos.salvar}" method="POST">
+	<input type="hidden" name="medico.id" value="${m?.id}" />
+	
+	<label>Nome:</label><br />
+	<input type="text" name="medico.nome"
+	 value="${flash['medico.nome'] ? flash['medico.nome'] : m?.nome}"/><br/>
+	 
+	<span class="error">#{error 'medico.nome' /}</span>
+
+	<label>CMR:</label><br />
+	<input type="text" name="medico.crm" 
+	 value="${flash['medico.crm'] ? flash['medico.crm'] : m?.crm}"/><br/>
+	<span class="error">#{error 'medico.crm' /}</span>
+
+	<label>Data de Nascimento:</label><br />
+	<input type="date" name="medico.dataNascimento" value="${m?.dataNascimento}"/><br/>
+    
+	<label>Especialidade:</label><br />
+	<select name="medico.especialidade.id">
+		<option value="" disabled selected>Selecione</option> 
+		#{list items:especialidades, as:'e'}
+		<option value="${e.id}" ${m?.especialidade?.id == e.id ? 'selected' : ''}>
+			${e.especialidade}</option> 
+		#{/list}
+	</select>
+	
+	<input type="submit" />
+</form>
